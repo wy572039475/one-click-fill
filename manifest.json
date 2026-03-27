@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "一键表单填充OneClick Form Fill",
+  "version": "1.0.0",
+  "description": "高效的一键表单自动填充浏览器插件，支持中英文，React+TypeScript实现。",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "commands",
+    "cookies",
+    "browsingData"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "utils/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "fill_form": {
+      "suggested_key": {
+        "default": "Alt+F"
+      },
+      "description": "一键自动填充表单"
+    }
+  }
+}

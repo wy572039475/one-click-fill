@@ -1,0 +1,382 @@
+/* 高级Toast通知样式 - 现代化设计 */
+.toast-container {
+  position: fixed !important;
+  top: 24px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  isolation: isolate !important;
+}
+
+.toast {
+  min-width: 320px;
+  max-width: 420px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.1),
+    0 4px 10px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'SF Pro Display', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: toastSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+.toast::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+}
+
+/* 高级渐变背景色 */
+.toast.success {
+  background: linear-gradient(135deg, 
+    rgba(16, 185, 129, 0.98) 0%, 
+    rgba(5, 150, 105, 0.98) 50%, 
+    rgba(4, 120, 87, 0.98) 100%);
+  box-shadow: 
+    0 15px 35px rgba(16, 185, 129, 0.3),
+    0 8px 20px rgba(16, 185, 129, 0.2),
+    0 0 0 1px rgba(16, 185, 129, 0.4),
+    0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, 
+    rgba(147, 51, 234, 0.95) 0%, 
+    rgba(126, 34, 206, 0.95) 50%, 
+    rgba(107, 33, 168, 0.95) 100%);
+  box-shadow: 
+    0 10px 25px rgba(147, 51, 234, 0.25),
+    0 4px 10px rgba(147, 51, 234, 0.1),
+    0 0 0 1px rgba(147, 51, 234, 0.3);
+}
+
+.toast.warning {
+  background: linear-gradient(135deg, 
+    rgba(245, 158, 11, 0.95) 0%, 
+    rgba(217, 119, 6, 0.95) 50%, 
+    rgba(180, 83, 9, 0.95) 100%);
+  box-shadow: 
+    0 10px 25px rgba(245, 158, 11, 0.25),
+    0 4px 10px rgba(245, 158, 11, 0.1),
+    0 0 0 1px rgba(245, 158, 11, 0.3);
+}
+
+.toast.info {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.95) 0%, 
+    rgba(37, 99, 235, 0.95) 50%, 
+    rgba(29, 78, 216, 0.95) 100%);
+  box-shadow: 
+    0 10px 25px rgba(59, 130, 246, 0.25),
+    0 4px 10px rgba(59, 130, 246, 0.1),
+    0 0 0 1px rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="dark"] .toast {
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    0 4px 10px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .toast.success {
+  background: linear-gradient(135deg, 
+    rgba(34, 197, 94, 0.95) 0%, 
+    rgba(16, 185, 129, 0.95) 50%, 
+    rgba(5, 150, 105, 0.95) 100%);
+  box-shadow: 
+    0 15px 35px rgba(34, 197, 94, 0.4),
+    0 8px 20px rgba(34, 197, 94, 0.25),
+    0 0 0 1px rgba(34, 197, 94, 0.5),
+    0 0 30px rgba(34, 197, 94, 0.15);
+}
+
+[data-theme="dark"] .toast.error {
+  background: linear-gradient(135deg, 
+    rgba(168, 85, 247, 0.95) 0%, 
+    rgba(147, 51, 234, 0.95) 50%, 
+    rgba(126, 34, 206, 0.95) 100%);
+  box-shadow: 
+    0 10px 25px rgba(168, 85, 247, 0.35),
+    0 4px 10px rgba(168, 85, 247, 0.15),
+    0 0 0 1px rgba(168, 85, 247, 0.4);
+}
+
+[data-theme="dark"] .toast.warning {
+  background: linear-gradient(135deg, 
+    rgba(245, 158, 11, 0.95) 0%, 
+    rgba(217, 119, 6, 0.95) 50%, 
+    rgba(180, 83, 9, 0.95) 100%);
+  box-shadow: 
+    0 10px 25px rgba(245, 158, 11, 0.35),
+    0 4px 10px rgba(245, 158, 11, 0.15),
+    0 0 0 1px rgba(245, 158, 11, 0.4);
+}
+
+[data-theme="dark"] .toast.info {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.95) 0%, 
+    rgba(37, 99, 235, 0.95) 50%, 
+    rgba(29, 78, 216, 0.95) 100%);
+  box-shadow: 
+    0 10px 25px rgba(59, 130, 246, 0.35),
+    0 4px 10px rgba(59, 130, 246, 0.15),
+    0 0 0 1px rgba(59, 130, 246, 0.4);
+}
+
+/* 图标样式优化 */
+.toast-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.toast.success .toast-icon {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+  animation: successPulse 2s ease-in-out infinite;
+}
+
+.toast-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: iconGlow 3s ease-in-out infinite alternate;
+}
+
+.toast-content {
+  flex: 1;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.toast.success .toast-content {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.toast-close {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 300;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.toast-close:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1) rotate(90deg);
+}
+
+.toast-close:active {
+  transform: scale(0.9) rotate(90deg);
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 0 0 12px 12px;
+  transition: width 0.1s linear;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+}
+
+@keyframes iconGlow {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+.toast.removing {
+  animation: toastSlideOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 页面中央提示样式 */
+.center-toast {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  isolation: isolate !important;
+}
+
+.center-toast .toast {
+  pointer-events: auto;
+}
+
+.center-toast .toast {
+  animation: toastFadeIn 0.3s ease-out;
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes toastFadeOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+.center-toast .toast.removing {
+  animation: toastFadeOut 0.3s ease-in forwards;
+}
+
+/* 高级响应式设计 */
+@media (max-width: 480px) {
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+  }
+  
+  .toast {
+    min-width: auto;
+    width: calc(100% - 32px);
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+}
+
+/* 悬停效果 */
+.toast:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 14px 35px rgba(0, 0, 0, 0.12),
+    0 6px 15px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* 进度条动画 */
+.toast::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+  width: 100%;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 加载动画 */
+.toast-loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: toastSpin 1s linear infinite;
+}
+
+@keyframes toastSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
